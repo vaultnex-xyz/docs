@@ -1,0 +1,107 @@
+---
+title: Safety Features
+description: The full stack of safety layers that protect your funds during every AI Agent action.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Safety Features
+
+VaultNex AI Agent is designed with the assumption that things can go wrong — bad AI decisions, unexpected market events, infrastructure failures. Every safety layer exists to contain the impact when they do.
+
+## The 10 validation checks
+
+Every action the AI Agent attempts is passed through 10 sequential checks before it reaches the blockchain. If any check fails, the action is blocked, the reason is logged, and you receive a notification.
+
+| # | Check | What it validates |
+|---|-------|------------------|
+| 1 | Agent status | Is the agent currently active (not paused or revoked)? |
+| 2 | Sub-wallet ownership | Does this action target the correct sub-wallet? |
+| 3 | Token allowlist | Is every token involved on the user's allowlist? |
+| 4 | Address whitelist | Is every destination address on the whitelist (for transfers)? |
+| 5 | Per-transaction limit | Is the total action value below the per-transaction cap? |
+| 6 | Daily spending limit | Would this action push the rolling 24h total above the daily cap? |
+| 7 | Tier authorization | Is the action type permitted under the user's current tier? |
+| 8 | Slippage guard | Is price impact within acceptable bounds (configurable)? |
+| 9 | Balance sufficiency | Does the sub-wallet hold sufficient funds to complete the action? |
+| 10 | Rate limiting | Has the agent exceeded its own action frequency limit (anti-loop protection)? |
+
+<Callout type="info">
+These checks run on VaultNex's secure backend — not in the app client, and not at the AI prompt level. They cannot be bypassed by user instructions or modified AI responses.
+</Callout>
+
+## Sub-wallet isolation
+
+Your AI Agent has **no access to your main wallet**. It is architecturally scoped to your sub-wallet address only. Even if a strategy went completely wrong, your main wallet is never at risk.
+
+See [Sub-Wallet Architecture](/docs/ai-agent/sub-wallet-architecture) for the full technical breakdown.
+
+## Spending caps
+
+You set two hard limits during setup:
+
+- **Per-transaction cap** — the maximum value of any single AI action
+- **Daily cap** — the maximum the AI can spend in any rolling 24-hour period
+
+These caps cannot be bypassed. The AI will queue or skip actions that would exceed them, and notify you when this happens.
+
+## Autonomy tier controls
+
+Your tier determines what the AI is permitted to do without your explicit approval. Even in Tier 3 (Fully Autonomous), the AI still operates within your policy — it simply doesn't ask for per-action approval.
+
+Downgrading your tier takes effect instantly and cancels any pending autonomous actions.
+
+## Pause and revoke
+
+Two emergency controls are always one tap away:
+
+- **Pause** — stops all AI execution immediately; chat remains accessible; your configuration is preserved
+- **Revoke** — removes all AI signing authority permanently; requires full re-setup to restore
+
+Both are accessible from the **status pill** in the chat header — you never need to navigate through menus to halt the agent.
+
+## Slippage protection
+
+For all trades, the agent applies a slippage tolerance. If market conditions move the execution price beyond this threshold between quote and execution, the trade is cancelled rather than filled at an unexpectedly bad price.
+
+Default slippage tolerance is configurable in Settings. The agent will warn you in chat if it repeatedly fails to execute a strategy due to high price impact.
+
+## Anti-loop protection
+
+The validation layer includes rate limiting on agent actions. This prevents a malfunctioning strategy from firing hundreds of times in quick succession — a scenario that would exhaust your sub-wallet even if each individual action passed all other checks.
+
+## Audit trail
+
+Every agent action — including blocked actions — is logged with:
+
+- Timestamp
+- Action type and parameters
+- Validation result (pass or fail, and which check failed)
+- On-chain transaction hash (for executed actions)
+
+This log is accessible from **AI Agent → Settings → Sub-Wallet Management → Transaction History**.
+
+## What safety does not protect against
+
+No system eliminates all risk. Be aware of the following:
+
+- **Market risk:** The AI executes within your policy, but markets move. A valid trade at a reasonable price can still result in a loss.
+- **Strategy risk:** DCA and limit orders are tools, not guarantees. The AI executes the strategy you configure — strategy design is your responsibility.
+- **Sub-wallet balance:** If you fund the sub-wallet with more than you intend to delegate, that is the amount at risk. The caps provide a second layer, but the primary control is how much you transfer in.
+
+<Callout type="warning">
+VaultNex's safety system protects against execution errors and policy violations. It does not protect against market losses or the consequences of strategies you choose to run.
+</Callout>
+
+<Cards>
+  <Card title="Sub-Wallet Architecture" href="/docs/ai-agent/sub-wallet-architecture">
+    How fund isolation works technically
+  </Card>
+  <Card title="3-Tier System" href="/docs/ai-agent/3-tier-system">
+    Understand tier-level controls
+  </Card>
+  <Card title="Settings" href="/docs/ai-agent/settings">
+    Configure spending limits and pause controls
+  </Card>
+</Cards>

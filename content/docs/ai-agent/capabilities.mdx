@@ -1,0 +1,165 @@
+---
+title: Capabilities
+description: A complete reference of what VaultNex AI Agent can do — and how to ask for it.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Capabilities
+
+VaultNex AI Agent understands natural language. You do not need to remember exact commands — describe what you want and the agent figures out the rest. This page covers every capability category and example prompts for each.
+
+## Portfolio analysis
+
+The agent can give you a comprehensive view of everything in your sub-wallet: holdings, allocation percentages, estimated value in your preferred currency, and performance over time.
+
+**Example prompts:**
+- "What does my portfolio look like right now?"
+- "What percentage of my sub-wallet is in stablecoins?"
+- "How has my portfolio performed this week?"
+- "Am I overexposed to any single token?"
+
+The agent presents this in plain language with a structured breakdown. No manual navigation required.
+
+---
+
+## Balance and price checks
+
+Instant lookups against current market data and your live on-chain balances.
+
+**Example prompts:**
+- "What's my current SOL balance?"
+- "What is the price of ETH right now?"
+- "How much USDC do I have in the sub-wallet?"
+- "What's the 24-hour price change for the top tokens in my wallet?"
+
+<Callout type="info">
+Price data is fetched in real-time. Balance data reflects confirmed on-chain state — the agent will note if a transaction is still pending confirmation.
+</Callout>
+
+---
+
+## Token swaps
+
+The agent executes swaps through integrated decentralized exchange routing — finding the best available rate across liquidity sources automatically.
+
+**Example prompts:**
+- "Swap 100 USDC to SOL"
+- "Convert half my ETH to USDC"
+- "Buy $50 worth of SOL at the best rate"
+- "What would I get if I swapped 500 USDC to ETH right now?"
+
+The agent will confirm the swap details — estimated output, price impact, and fee — before execution (in Tier 2) or execute directly (in Tier 3).
+
+**Constraints:**
+- Tokens must be on your allowlist
+- Swap value cannot exceed your per-transaction limit
+- Slippage tolerance applies; the agent will warn if price impact is high
+
+---
+
+## Dollar-cost averaging (DCA)
+
+Configure recurring purchases of a token at a fixed dollar amount on a schedule you define.
+
+**Example prompts:**
+- "Set up a DCA to buy $20 of SOL every day"
+- "Start a weekly $100 ETH purchase strategy"
+- "Buy $50 of USDC every Monday at 9am"
+
+**When setting up DCA, the agent will confirm:**
+- Token and amount
+- Frequency and timing
+- Estimated number of executions before the sub-wallet runs low
+- Whether sufficient balance exists to fund at least the first execution
+
+You can view, modify, or cancel DCA strategies at any time via the **Tasks** view or by asking the agent directly.
+
+---
+
+## Conditional (limit) orders
+
+Set a price target and the agent will monitor and execute when conditions are met.
+
+**Example prompts:**
+- "Buy 1 SOL if the price drops below $120"
+- "Sell all my ETH if it hits $4,000"
+- "Alert me if SOL drops 10% from current price — and auto-sell half"
+- "Buy $200 of USDC if the market drops more than 15% today"
+
+**Notes:**
+- Price monitoring runs continuously while the agent is active
+- Orders expire if not triggered within 30 days (configurable)
+- Multiple conditions can be combined in a single request
+
+---
+
+## Fund transfers
+
+Move funds between your sub-wallet and whitelisted addresses.
+
+**Example prompts:**
+- "Send 50 USDC to my main wallet"
+- "Transfer 0.5 SOL to [whitelisted address]"
+- "Return all stablecoins to my main wallet"
+
+<Callout type="warning">
+The agent can only send to addresses on your whitelist. Requests to send to non-whitelisted addresses are blocked and logged — even in Tier 3.
+</Callout>
+
+---
+
+## Task management
+
+View and control all active strategies in a single conversation.
+
+**Example prompts:**
+- "What strategies are currently running?"
+- "Show me my active DCA tasks"
+- "Cancel the ETH limit order"
+- "Pause all strategies for the next 24 hours"
+- "How much has my DCA strategy spent so far this month?"
+
+The agent maintains a live view of your task queue and can modify, pause, or cancel any item on your behalf.
+
+---
+
+## Market research and strategy advice
+
+The agent can discuss market conditions and suggest approaches based on your portfolio — without executing unless you ask.
+
+**Example prompts:**
+- "What's happening with the SOL ecosystem today?"
+- "Should I be holding this much ETH right now?"
+- "What's a reasonable DCA strategy given my current balance?"
+- "Explain impermanent loss to me in plain language"
+
+This capability is available in all tiers, including Tier 1.
+
+---
+
+## Capability availability by tier
+
+| Capability | Tier 1 | Tier 2 | Tier 3 |
+|-----------|--------|--------|--------|
+| Portfolio analysis | Yes | Yes | Yes |
+| Balance / price checks | Yes | Yes | Yes |
+| Token swaps | Advisory only | Approve each | Autonomous |
+| DCA strategies | Advisory only | Approve each run | Autonomous |
+| Limit orders | Advisory only | Approve on trigger | Autonomous |
+| Fund transfers | Advisory only | Approve each | Autonomous |
+| Task management | View only | Manage | Manage |
+| Market research | Yes | Yes | Yes |
+
+<Cards>
+  <Card title="Examples" href="/docs/ai-agent/examples">
+    See real conversations in action
+  </Card>
+  <Card title="3-Tier System" href="/docs/ai-agent/3-tier-system">
+    Choose the right autonomy level
+  </Card>
+  <Card title="Safety" href="/docs/ai-agent/safety">
+    How every action is validated
+  </Card>
+</Cards>

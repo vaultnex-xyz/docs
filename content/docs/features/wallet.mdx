@@ -1,0 +1,67 @@
+---
+title: Multi-Chain Wallet
+description: One wallet, five chains — manage all your crypto assets from a single dashboard.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Multi-Chain Wallet
+
+VaultNex gives you a unified wallet across five blockchain networks. Instead of juggling separate wallets and apps for each chain, you manage everything from one dashboard — with a single login.
+
+## Supported chains
+
+| Chain | Native token | Common use case |
+|-------|-------------|-----------------|
+| Ethereum | ETH | DeFi, stablecoins, blue-chip tokens |
+| Base | ETH | Low-fee transactions, fast confirmations |
+| BSC | BNB | Wide token selection, low fees |
+| Solana | SOL | High-speed transactions, yield earning |
+| Polygon | POL | Low-cost ERC-20 transfers |
+
+Each chain has a dedicated wallet address generated when you sign up. You can find your address for each chain from the **Receive** screen.
+
+## Dashboard overview
+
+Your Home screen shows:
+
+- **Total portfolio value** — aggregated across all chains in USD equivalent
+- **Per-chain breakdown** — see how much you hold on each network
+- **Token holdings** — list of every token across your wallets with current prices
+- **Recent activity** — your latest transactions
+
+## Viewing your balance
+
+Balances update in real time as transactions confirm. For live market prices, VaultNex pulls from enterprise-grade blockchain infrastructure to ensure accuracy.
+
+## Switching between chains
+
+Most VaultNex features (swap, send, earn) let you select your active chain within the flow. Your default chain can be set in **Profile → Settings** — this controls which chain is pre-selected when you open swap or send screens.
+
+## Wallet security
+
+<Callout type="info">
+VaultNex uses enterprise-grade wallet infrastructure to manage your keys securely. Your private keys are never exposed or transmitted in plaintext. The wallet architecture uses multi-party computation (MPC) so no single point of compromise can access your funds.
+</Callout>
+
+What this means practically:
+
+- **No seed phrase to back up** — your wallet is tied to your social or email login
+- **Recoverable** — if you lose device access, sign back in with the same account
+- **Non-custodial** — VaultNex infrastructure assists with signing, but cannot spend your funds without your authorization
+
+## Sub-wallet (AI Agent)
+
+When you activate the AI Agent, VaultNex creates a separate **sub-wallet** specifically for agent operations. This is architecturally isolated from your main wallet — the AI Agent can only access funds you explicitly transfer to it, and only performs actions within the limits you configure.
+
+[Learn more about sub-wallet architecture →](/docs/ai-agent/sub-wallet-architecture)
+
+## Supported tokens
+
+VaultNex supports all major tokens on each chain, including:
+
+- **Native tokens** — ETH, BNB, SOL, POL
+- **Stablecoins** — USDC, USDT, DAI
+- **Major DeFi tokens** — and any ERC-20 / SPL token listed on supported DEXs
+
+Token discovery uses real-time on-chain data so new tokens are available as soon as they're trading on supported exchanges.

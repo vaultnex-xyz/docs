@@ -1,0 +1,105 @@
+---
+title: 3-Tier Autonomy System
+description: Choose how much control you delegate to your AI Agent — from advisor to fully autonomous executor.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# 3-Tier Autonomy System
+
+VaultNex gives you a spectrum of control over your AI Agent. Rather than forcing you to choose between "fully manual" and "fully automated," the 3-tier system lets you dial in exactly how much you trust the agent today — and adjust as that trust grows.
+
+## The three tiers
+
+### Tier 1 — Chat Only
+
+The AI Agent operates purely as an advisor. It analyzes your portfolio, answers questions, researches market conditions, and suggests strategies — but takes **no action** without you manually initiating it.
+
+**Best for:** Users new to AI agents, conservative investors, or anyone who wants intelligence without execution risk.
+
+| Capability | Available |
+|-----------|-----------|
+| Portfolio analysis | Yes |
+| Price and balance queries | Yes |
+| Strategy recommendations | Yes |
+| Execute trades | No — AI shows you the transaction to sign manually |
+| Run recurring strategies | No |
+| Fund transfers | No |
+
+---
+
+### Tier 2 — Confirm Each Action
+
+The AI Agent can prepare and queue every action it wants to take — but you must approve each one before it executes. You receive a notification for every proposed transaction, review the details, and tap **Approve** or **Reject**.
+
+**Best for:** Active users who want automation assistance but prefer human sign-off on every transaction.
+
+| Capability | Available |
+|-----------|-----------|
+| Portfolio analysis | Yes |
+| Price and balance queries | Yes |
+| Strategy recommendations | Yes |
+| Execute trades | Yes — requires your approval per trade |
+| Run recurring strategies | Yes — each execution requires approval |
+| Fund transfers | Yes — requires your approval |
+
+<Callout type="info">
+In Tier 2, the AI queues actions in real-time. If market conditions shift before you approve, the AI may update or withdraw the proposal. You always see the final recommended action — not a stale one.
+</Callout>
+
+---
+
+### Tier 3 — Fully Autonomous
+
+The AI Agent executes within your configured policy without asking for approval each time. It monitors markets, triggers strategies, and manages your sub-wallet balance — all within hard caps you set in advance.
+
+**Best for:** Experienced DeFi users, those running systematic strategies (DCA, limit orders), or anyone who wants true set-and-forget automation.
+
+| Capability | Available |
+|-----------|-----------|
+| Portfolio analysis | Yes |
+| Price and balance queries | Yes |
+| Strategy recommendations | Yes |
+| Execute trades | Yes — autonomous within policy |
+| Run recurring strategies | Yes — autonomous |
+| Fund transfers | Yes — to whitelisted addresses only |
+
+<Callout type="warning">
+Tier 3 requires a configured spending cap. The AI cannot exceed your cap even if a strategy demands it. Before enabling Tier 3, ensure your sub-wallet is funded only with what you are comfortable delegating.
+</Callout>
+
+---
+
+## Comparison at a glance
+
+| Feature | Tier 1: Chat | Tier 2: Confirm | Tier 3: Autonomous |
+|---------|-------------|-----------------|-------------------|
+| AI advises | Yes | Yes | Yes |
+| AI executes | No | With approval | Yes, within policy |
+| Approval required | — | Per action | Setup only |
+| Spending cap enforced | — | Yes | Yes |
+| Best for | Learning | Active oversight | Automation |
+
+## Switching tiers
+
+You can change tiers at any time from the **AI Agent settings** page. There is no waiting period.
+
+- **Downgrading** (e.g., Tier 3 → Tier 1): Takes effect immediately. Any pending autonomous actions are cancelled.
+- **Upgrading** (e.g., Tier 1 → Tier 3): Requires confirming your spending policy. Active tasks in lower tiers are preserved.
+
+## Policy still applies in every tier
+
+Regardless of tier, your **policy** — spending limits, allowed tokens, whitelisted addresses — is always enforced. Tiers control *who approves* actions; policy controls *what actions are possible*.
+
+<Cards>
+  <Card title="Setup Wizard" href="/docs/ai-agent/setup-wizard">
+    Configure your tier and policy in 7 steps
+  </Card>
+  <Card title="Safety features" href="/docs/ai-agent/safety">
+    How policy is enforced at the infrastructure level
+  </Card>
+  <Card title="Settings" href="/docs/ai-agent/settings">
+    Change your tier and policy after setup
+  </Card>
+</Cards>

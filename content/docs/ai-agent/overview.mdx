@@ -1,0 +1,52 @@
+---
+title: AI Agent Overview
+description: VaultNex's autonomous AI manages your assets while you sleep.
+---
+
+import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# AI Agent
+
+VaultNex AI Agent is a built-in autonomous assistant that actively grows your assets within rules you set. Powered by VaultNex AI Engine, it analyzes markets, executes trades, manages yield positions, and runs automated strategies on your behalf.
+
+Unlike chatbots that only suggest actions, your AI Agent has direct execution access to a dedicated sub-wallet — meaning it can act on opportunities in real-time while keeping your main wallet untouched.
+
+## What makes it different
+
+Most "AI wallets" today are either fully autonomous (uncomfortable for new users) or read-only assistants (too limited for power users). VaultNex solves this with a **3-tier autonomy system**.
+
+You choose how much control to delegate:
+
+| Tier | Name | What happens |
+|------|------|--------------|
+| 1 | Chat Only | AI advises — you execute manually |
+| 2 | Confirm Each Action | AI prepares transactions — you approve each one |
+| 3 | Fully Autonomous | AI executes within your spending caps and rules |
+
+Switch tiers anytime. Start conservative, increase autonomy as you build trust.
+
+## How the sub-wallet protects you
+
+Your AI Agent operates from an **isolated sub-wallet** — architecturally separate from your main wallet. The AI can only access funds you explicitly transfer to it. Even in a worst-case scenario, your main wallet stays untouched.
+
+<Callout type="info">
+Your AI Agent is bound by your policy at all times. Every transaction goes through 10 validation checks before execution. If any check fails, the action is blocked and logged.
+</Callout>
+
+## Get started
+
+<Cards>
+  <Card title="What is AI Agent?" href="/docs/ai-agent/what-is-ai-agent">
+    Understand the agent and how it works
+  </Card>
+  <Card title="3-Tier System" href="/docs/ai-agent/3-tier-system">
+    Choose your level of autonomy
+  </Card>
+  <Card title="Setup Wizard" href="/docs/ai-agent/setup-wizard">
+    Activate AI Agent in 7 steps
+  </Card>
+  <Card title="Capabilities" href="/docs/ai-agent/capabilities">
+    What AI Agent can do for you
+  </Card>
+</Cards>

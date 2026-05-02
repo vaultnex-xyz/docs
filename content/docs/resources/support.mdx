@@ -1,0 +1,113 @@
+---
+title: Support
+description: How to get help with VaultNex — from self-service to direct support.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Support
+
+Most issues can be resolved through documentation or in-app guidance. For account-specific issues, the VaultNex support team is available to help.
+
+## Before contacting support
+
+Check these resources first — they resolve the majority of common questions faster than a support ticket:
+
+<Cards>
+  <Card title="FAQ" href="/docs/resources/faq">
+    Answers to the most common questions
+  </Card>
+  <Card title="Getting Started" href="/docs/getting-started/what-is-vaultnex">
+    Step-by-step onboarding guides
+  </Card>
+  <Card title="AI Agent Setup" href="/docs/ai-agent/setup-wizard">
+    Configure AI Agent from scratch
+  </Card>
+  <Card title="Glossary" href="/docs/resources/glossary">
+    Definitions for unfamiliar terms
+  </Card>
+</Cards>
+
+---
+
+## Contact support
+
+### In-app support (recommended)
+
+The fastest way to reach support is through the VaultNex app:
+
+1. Open the app
+2. Go to **Profile → Help & Support**
+3. Tap **Contact Support**
+4. Describe your issue and submit
+
+In-app support requests are automatically linked to your account — no need to provide account details manually. Response times are typically faster than email.
+
+### Email support
+
+For issues you cannot access in-app (e.g., account login problems):
+
+**support@vaultnex.xyz**
+
+Include the following in your email:
+- The email address associated with your VaultNex account
+- A description of the issue
+- Any error messages you encountered (screenshots are helpful)
+- Approximate time the issue occurred
+
+<Callout type="warning">
+VaultNex support will **never** ask for your wallet seed phrase, private keys, or password. If you receive a message requesting these, it is not from VaultNex. Report it immediately.
+</Callout>
+
+---
+
+## Common issues
+
+### I can't log in
+
+- Check that you're using the correct email address
+- Try the "Forgot password" flow from the login screen
+- If you use social login (Google, Apple), ensure you're using the same method you used to sign up
+- Contact support via email if you're fully locked out
+
+### A transaction is pending for a long time
+
+Blockchain confirmations vary by network:
+- Solana: typically under 1 minute
+- Ethereum: 1–5 minutes under normal conditions; longer during congestion
+- Base: typically 1–2 minutes
+- BSC: typically under 1 minute
+
+If a transaction shows as pending beyond these windows, check the transaction hash on the relevant block explorer. If the transaction failed on-chain, your funds were not lost — they remain in your wallet.
+
+### My AI Agent isn't executing strategies
+
+Check the following:
+1. Is the agent status Active (not Paused)?
+2. Does the sub-wallet have sufficient balance for the strategy?
+3. Is the token involved on your allowlist?
+4. Has your daily spending cap been reached?
+
+The AI Agent logs all blocked actions. Open **AI Agent → Settings → Sub-Wallet Management → Transaction History** to see what happened.
+
+### I don't see my tokens
+
+- Ensure you're viewing the correct chain. Use the chain filter in the wallet view.
+- New tokens may need to be added manually: tap the "+" button in the token list.
+- If you recently received a transfer, allow a few minutes for the balance to update.
+
+### I have a question about VNEX or the token launch
+
+See the [Tokenomics](/docs/tokenomics/overview) section, or contact support if your question is account-specific.
+
+---
+
+## Response times
+
+| Channel | Typical first response |
+|---------|----------------------|
+| In-app support | Within 4 hours |
+| Email | Within 24 hours |
+
+Support is available 7 days a week. Response times may be longer during high-volume periods such as major market events or product launches.

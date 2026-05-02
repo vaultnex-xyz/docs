@@ -1,0 +1,154 @@
+---
+title: Glossary
+description: Definitions for key terms used in VaultNex documentation and the broader crypto ecosystem.
+---
+
+# Glossary
+
+Key terms used throughout VaultNex documentation and the broader crypto ecosystem.
+
+---
+
+## A
+
+**AI Agent**
+VaultNex's built-in autonomous assistant. Analyzes markets, executes trades, manages yield positions, and runs automated strategies within a policy you configure. Operates exclusively from a dedicated sub-wallet.
+
+**Address whitelist**
+A list of wallet addresses that your AI Agent is permitted to send funds to. Transactions to non-whitelisted addresses are blocked at the infrastructure level, regardless of tier.
+
+**Autonomy tier**
+Your chosen level of AI Agent control. Tier 1 is advisory only; Tier 2 requires per-action approval; Tier 3 is fully autonomous within your policy. See [3-Tier System](/docs/ai-agent/3-tier-system).
+
+---
+
+## B
+
+**BSC (Binance Smart Chain)**
+An EVM-compatible blockchain supported by VaultNex for token swaps and portfolio management.
+
+**Buyback and burn**
+A deflationary mechanism where a portion of platform revenue is used to purchase VNEX from the open market and permanently remove it from circulation (burn). Reduces total supply over time.
+
+---
+
+## C
+
+**Cold wallet**
+A hardware or offline wallet used to store crypto securely without internet exposure. VaultNex sub-wallet addresses can be whitelisted to allow transfers to a cold wallet.
+
+**Conditional order**
+A transaction that executes only when a specified condition is met — typically a price trigger. Also called a limit order in some contexts.
+
+---
+
+## D
+
+**DCA (Dollar-Cost Averaging)**
+An investment strategy where a fixed dollar amount is used to buy an asset at regular intervals. Reduces the impact of price volatility on the average purchase price over time.
+
+**Daily cap**
+The maximum total value your AI Agent can execute in any rolling 24-hour window. Set by you in policy configuration.
+
+**DeFi (Decentralized Finance)**
+Financial services — lending, borrowing, trading, yield — operated through smart contracts on public blockchains without centralized intermediaries.
+
+---
+
+## E
+
+**EVM (Ethereum Virtual Machine)**
+The computation environment shared by Ethereum and compatible chains (Base, BSC). EVM-compatible chains can run the same smart contracts and tokens.
+
+---
+
+## F
+
+**Fee discount**
+A reduction in VaultNex trading fees based on your VNEX balance. Scales with balance tier. No staking required at base tiers.
+
+---
+
+## L
+
+**Limit order**
+See *Conditional order*.
+
+**Liquidity**
+The available supply of tokens for trading at or near a quoted price. Low liquidity leads to higher price impact (slippage).
+
+---
+
+## M
+
+**Main wallet**
+Your primary VaultNex wallet address. The AI Agent cannot initiate transactions from your main wallet — it operates from your sub-wallet only.
+
+**MPC (Multi-Party Computation)**
+A cryptographic technique that splits private key operations across multiple independent parties. No single party holds a complete key. VaultNex uses MPC for key management across all wallet types. Provides strong security without requiring users to manage seed phrases directly.
+
+---
+
+## P
+
+**Per-transaction limit**
+The maximum value the AI Agent can execute in a single action. Set by you as part of your AI Agent policy.
+
+**Policy**
+The full set of rules that govern your AI Agent: autonomy tier, spending limits, allowed tokens, and address whitelist. Every AI action is validated against your policy before execution.
+
+**Price impact**
+The effect of your trade on the market price of a token. Larger trades relative to available liquidity cause higher price impact, resulting in a worse execution price. The AI Agent warns when price impact is high.
+
+---
+
+## R
+
+**Recurring strategy**
+An automated strategy that executes on a schedule — most commonly DCA. Runs within your policy without requiring manual initiation each time.
+
+**Revoke**
+Permanently removing your AI Agent's signing authority. The agent cannot act until you re-activate it through the setup wizard. Your sub-wallet balance is preserved.
+
+---
+
+## S
+
+**Slippage**
+The difference between the quoted price of a trade and the actual execution price. Caused by price movement between quote and execution, or high price impact. The AI Agent applies a configurable slippage tolerance — trades outside this tolerance are cancelled.
+
+**SOL**
+The native token of the Solana blockchain. Used for transaction fees and staking on Solana.
+
+**Spending cap**
+See *Daily cap* and *Per-transaction limit*.
+
+**SPL token**
+A token standard on the Solana blockchain. VNEX is an SPL token.
+
+**Sub-wallet**
+A dedicated wallet address created when you activate AI Agent. Architecturally separate from your main wallet. The AI Agent operates exclusively from this address. See [Sub-Wallet Architecture](/docs/ai-agent/sub-wallet-architecture).
+
+**Swap**
+Exchanging one token for another through a decentralized exchange. VaultNex routes swaps to find the best available rate automatically.
+
+---
+
+## T
+
+**Token allowlist**
+The list of tokens your AI Agent is permitted to trade or hold. Tokens not on this list cannot be involved in any AI-initiated action.
+
+---
+
+## V
+
+**VNEX**
+The native utility token of VaultNex. Used for fee discounts, reward multipliers, and unlocking advanced AI Agent features. See [Tokenomics Overview](/docs/tokenomics/overview).
+
+---
+
+## Y
+
+**Yield**
+Returns earned by deploying crypto assets into earning protocols — staking, liquidity provision, lending, and similar strategies. VaultNex's Earn feature provides access to curated yield opportunities.

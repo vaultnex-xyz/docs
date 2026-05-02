@@ -1,0 +1,88 @@
+---
+title: Send & Receive
+description: Transfer crypto in and out of your VaultNex wallet with real-time confirmation tracking.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Tabs, Tab } from 'fumadocs-ui/components/tabs';
+
+# Send & Receive
+
+VaultNex makes sending and receiving crypto straightforward. Transfers go directly on-chain — your wallet to theirs, with no intermediary holding funds.
+
+## Receiving crypto
+
+To receive crypto into your VaultNex wallet:
+
+1. Tap **Receive** from the Home screen
+2. Select the chain you want to receive on
+3. Your wallet address for that chain is displayed as both text and a QR code
+4. Share the address or QR code with the sender
+
+Each chain has a dedicated address. Make sure the sender uses the correct network.
+
+<Callout type="warning">
+**Use the correct chain.** If someone sends Ethereum-based tokens to your Solana address (or vice versa), the funds will be unrecoverable. Always confirm the chain with the sender before sharing your address.
+</Callout>
+
+## Sending crypto
+
+To send crypto from your VaultNex wallet:
+
+<Tabs items={['Manual address', 'QR scan']}>
+<Tab value="Manual address">
+1. Tap **Send** from the Home screen
+2. Select the token you want to send
+3. Enter or paste the recipient's wallet address
+4. Enter the amount
+5. Review the transaction details — fee, total amount, recipient address
+6. Confirm the send
+</Tab>
+<Tab value="QR scan">
+1. Tap **Send** from the Home screen
+2. Tap the **QR code icon** next to the address field
+3. Point your camera at the recipient's QR code
+4. The address fills in automatically
+5. Enter the amount, review, confirm
+</Tab>
+</Tabs>
+
+## Gas fees
+
+Every on-chain transfer requires a gas fee paid to the network. VaultNex estimates this fee before you confirm the transaction.
+
+Gas fees are paid in the chain's native token:
+
+| Chain | Gas token | Typical fee range |
+|-------|-----------|-------------------|
+| Solana | SOL | Very low (fractions of a cent) |
+| BSC | BNB | Low ($0.01–$0.05) |
+| Polygon | POL | Low ($0.01–$0.05) |
+| Base | ETH | Low–moderate |
+| Ethereum | ETH | Moderate–high (varies with network load) |
+
+<Callout type="info">
+Make sure you have a small amount of the chain's native token in your wallet to cover gas, even if you're only sending other tokens (e.g., USDC). Sending USDC on Ethereum still requires ETH for gas.
+</Callout>
+
+## Transaction status
+
+After sending, your transaction appears in **Activity** with one of these statuses:
+
+- **Pending** — submitted to the network, waiting for confirmation
+- **Confirmed** — included in a block and finalized
+- **Failed** — rejected by the network (most commonly due to insufficient gas)
+
+Solana and BSC transactions typically confirm in seconds. Ethereum can take 1–3 minutes under normal conditions.
+
+## Sending tips
+
+- **Double-check the address.** Crypto transactions are irreversible. Always verify at least the first and last 6 characters of the address.
+- **Send a test amount.** For large transfers, send a small test first to confirm the address is correct.
+- **Check token and chain.** Sending ETH on Base is different from sending ETH on Ethereum — both use ETH but on separate networks.
+
+## AI Agent transfers
+
+The AI Agent can send funds autonomously, but only to wallet addresses on your pre-approved whitelist. This prevents unauthorized transfers even if someone compromises your agent settings.
+
+[Configure transfer whitelist →](/docs/ai-agent/settings)

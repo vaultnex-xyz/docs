@@ -1,0 +1,95 @@
+---
+title: Sub-Wallet Architecture
+description: How VaultNex isolates your AI Agent funds from your main wallet — and why that matters.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Sub-Wallet Architecture
+
+The single most important safety feature in VaultNex AI Agent is the **sub-wallet**. Your AI never touches your main wallet. It operates exclusively from an isolated sub-wallet that you fund intentionally and can revoke at any time.
+
+## Why isolation matters
+
+When an AI agent has access to your full wallet, a single misconfigured strategy or unexpected market event can expose your entire balance. VaultNex solves this through architectural separation — not just policy rules.
+
+The sub-wallet is a distinct account with its own address, its own balance, and its own transaction history. The AI Agent's signing authority is scoped to this account only.
+
+## How the sub-wallet is created
+
+When you activate AI Agent for the first time, VaultNex generates a dedicated sub-wallet address for you. This happens as part of the setup wizard:
+
+1. A new wallet address is derived from your account
+2. The address is registered as your AI Agent's operating account
+3. Your policy is bound to this address — not to your main wallet
+4. The AI is granted signing access to the sub-wallet only
+
+Your main wallet key is never shared with, or accessible to, the AI Agent system.
+
+## Funding the sub-wallet
+
+The sub-wallet starts empty. You fund it by transferring assets from your main wallet or an external source:
+
+- Use the **Fund Agent** button in the AI Agent dashboard
+- Transfer directly to the sub-wallet address from any source
+- The AI can request funding if it detects insufficient balance (you approve the request manually, even in Tier 3)
+
+<Callout type="info">
+Only transfer to the sub-wallet what you are comfortable delegating to the AI. Your spending cap provides a secondary layer — but the most powerful protection is simply not over-funding the sub-wallet.
+</Callout>
+
+## What the AI can and cannot access
+
+| Resource | AI Agent access |
+|---------|----------------|
+| Sub-wallet balance | Full access — read and transact |
+| Main wallet balance | Read-only (for portfolio view) |
+| Main wallet signing | None — cannot initiate transfers out |
+| Whitelisted external addresses | Send-only, within policy |
+| Non-whitelisted addresses | Blocked at infrastructure level |
+
+## Withdrawing funds
+
+You can withdraw funds from the sub-wallet to your main wallet at any time:
+
+1. Open **AI Agent → Wallet**
+2. Tap **Withdraw to Main Wallet**
+3. Enter the amount and confirm
+
+Withdrawals from the sub-wallet to your main wallet do not require the AI Agent to be active. You retain full manual control over the sub-wallet balance at all times.
+
+## Revoking agent access
+
+If you pause or revoke AI Agent access:
+
+- The AI immediately loses signing authority over the sub-wallet
+- Any pending autonomous actions are cancelled
+- Your sub-wallet balance remains intact — accessible to you manually
+- You can re-activate the agent later; it will reuse the same sub-wallet address
+
+<Callout type="warning">
+Revoking access does **not** drain the sub-wallet. Your funds remain in the sub-wallet address and are not returned to your main wallet automatically. Use the Withdraw function to move them.
+</Callout>
+
+## Security model
+
+The sub-wallet's signing keys are managed using multi-party computation (MPC). This means:
+
+- No single server holds your complete private key
+- Key reconstruction requires a threshold of independent parties
+- The AI Agent's operations are authorized through this MPC system — not by exposing raw keys
+
+Every transaction initiated by the AI is signed through this infrastructure, validated against your policy, and only then submitted to the blockchain.
+
+<Cards>
+  <Card title="Safety features" href="/docs/ai-agent/safety">
+    The 10 validation checks before every transaction
+  </Card>
+  <Card title="Setup Wizard" href="/docs/ai-agent/setup-wizard">
+    Activate AI Agent and fund your sub-wallet
+  </Card>
+  <Card title="Settings" href="/docs/ai-agent/settings">
+    Manage sub-wallet funding and withdrawal
+  </Card>
+</Cards>

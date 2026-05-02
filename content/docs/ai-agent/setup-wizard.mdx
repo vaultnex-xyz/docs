@@ -1,0 +1,131 @@
+---
+title: Setup Wizard
+description: Activate your AI Agent in 7 steps — from zero to autonomous in minutes.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Setup Wizard
+
+Activating AI Agent takes about five minutes. The setup wizard walks you through every decision before the agent is live — no surprises after the fact.
+
+To begin: tap **AI Agent** in the app navigation, then tap **Activate AI Agent**.
+
+<Steps>
+<Step>
+
+## Choose your autonomy tier
+
+Select how much control to delegate to the AI Agent:
+
+- **Tier 1 — Chat Only:** AI advises, you execute
+- **Tier 2 — Confirm Each Action:** AI proposes, you approve
+- **Tier 3 — Fully Autonomous:** AI executes within your policy
+
+You can change this at any time in Settings. If you are new to AI agents, Tier 1 or Tier 2 is recommended.
+
+</Step>
+<Step>
+
+## Set your spending cap
+
+Define the maximum the AI can spend in a single transaction and in a rolling 24-hour period.
+
+| Field | Description |
+|-------|-------------|
+| Per-transaction limit | Maximum value of a single AI-initiated trade or transfer |
+| Daily limit | Total value the AI can execute in any 24-hour window |
+
+The AI will never exceed these caps regardless of strategy or market conditions. If a strategy requires more than the cap, it will be queued or skipped until you raise the limit.
+
+<Callout type="info">
+Start conservatively. You can raise limits later from Settings. Lowering limits takes effect immediately; raising them requires you to re-confirm.
+</Callout>
+
+</Step>
+<Step>
+
+## Select allowed tokens
+
+Choose which tokens the AI is permitted to trade or hold in the sub-wallet. Only tokens on your allowlist can be touched by the AI.
+
+- Search by token name or symbol
+- Toggle tokens on or off
+- You can expand the allowlist later in Settings
+
+If the AI encounters a strategy that involves a token not on your allowlist, it will stop and notify you rather than proceed.
+
+</Step>
+<Step>
+
+## Configure the address whitelist
+
+In Tier 3, the AI can send funds to addresses you whitelist. This step is optional for Tier 1 and Tier 2.
+
+Your **main wallet address is pre-added** as a whitelist entry by default. You can add external addresses — such as a cold wallet or a known DEX router — manually.
+
+<Callout type="warning">
+Only whitelist addresses you trust completely. The AI cannot send funds to any address not on this list. This is enforced at the infrastructure level, not just in software.
+</Callout>
+
+</Step>
+<Step>
+
+## Review your policy summary
+
+Before activation, the wizard shows a full summary of your configuration:
+
+- Autonomy tier
+- Spending caps (per-transaction and daily)
+- Allowed tokens list
+- Whitelisted addresses
+
+Review each item carefully. This is your operating contract with the AI Agent.
+
+</Step>
+<Step>
+
+## Fund the sub-wallet
+
+Your AI Agent sub-wallet has been created — but it starts with a zero balance. Transfer funds from your main wallet to the sub-wallet to enable trading.
+
+- Tap **Fund from Main Wallet**
+- Enter the amount and token(s) to transfer
+- Confirm the transfer
+
+You can fund partially now and add more later. The AI will only operate with what is in the sub-wallet.
+
+</Step>
+<Step>
+
+## Activate and verify
+
+Tap **Activate AI Agent**. The agent is now live.
+
+You will see:
+- The **AI Agent status pill** in the chat header showing "Active"
+- Your sub-wallet balance reflected in the AI Agent dashboard
+- A confirmation chat message from the agent introducing itself
+
+The agent will ask if you have any immediate requests or if you'd like it to run an initial portfolio analysis.
+
+</Step>
+</Steps>
+
+## After setup
+
+Your agent is active. Here is what you can do next:
+
+<Cards>
+  <Card title="Capabilities" href="/docs/ai-agent/capabilities">
+    What to ask your agent first
+  </Card>
+  <Card title="Settings" href="/docs/ai-agent/settings">
+    Adjust your policy, tier, and limits anytime
+  </Card>
+  <Card title="Examples" href="/docs/ai-agent/examples">
+    Real conversation examples to get started
+  </Card>
+</Cards>

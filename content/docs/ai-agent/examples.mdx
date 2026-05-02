@@ -1,0 +1,164 @@
+---
+title: Examples
+description: Real conversation examples showing how to get the most from your AI Agent.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# Examples
+
+These examples show natural conversations with VaultNex AI Agent across common scenarios. The agent understands plain language — you don't need to use exact commands.
+
+---
+
+## Portfolio check
+
+> **You:** What does my portfolio look like?
+>
+> **Agent:** Your sub-wallet currently holds:
+>
+> - **2.4 SOL** — $288 (58% of portfolio)
+> - **100 USDC** — $100 (20% of portfolio)
+> - **0.05 ETH** — $107 (22% of portfolio)
+>
+> Total estimated value: **$495**
+>
+> You're moderately weighted toward SOL. Would you like me to analyze diversification options or check your performance over the past 7 days?
+
+---
+
+## Quick swap
+
+> **You:** Swap 50 USDC to SOL
+>
+> **Agent:** Here's the trade summary:
+>
+> - **Sell:** 50 USDC
+> - **Buy:** ~0.416 SOL (estimated at $120.19/SOL)
+> - **Price impact:** 0.02% — minimal
+> - **Fee:** ~$0.12
+>
+> Shall I proceed?
+>
+> **You:** Yes
+>
+> **Agent:** Done. Swapped 50 USDC for 0.4158 SOL. Transaction confirmed.
+
+*(In Tier 3, the agent executes without asking "Shall I proceed?" — it confirms after completion instead.)*
+
+---
+
+## Setting up a DCA strategy
+
+> **You:** I want to buy $30 of SOL every week
+>
+> **Agent:** Setting up a weekly DCA strategy:
+>
+> - **Token:** SOL
+> - **Amount:** $30 USDC equivalent per week
+> - **Frequency:** Every 7 days, starting today
+> - **Estimated runs on current balance:** 3 (before USDC runs low)
+>
+> Your daily spending cap is $100, so this fits within your policy. Should I activate this strategy?
+>
+> **You:** Yes, do it
+>
+> **Agent:** Weekly SOL DCA activated. First purchase will run today. I'll notify you after each execution.
+
+---
+
+## Checking active strategies
+
+> **You:** What strategies are running?
+>
+> **Agent:** You have 2 active strategies:
+>
+> 1. **Weekly SOL DCA** — $30/week | Last run: 3 days ago | Next run: in 4 days | Total spent: $60
+> 2. **ETH limit order** — Buy 0.1 ETH if price drops below $2,000 | Status: Monitoring | Created: 12 days ago | Expires in 18 days
+>
+> Would you like to modify or cancel either of these?
+
+---
+
+## Setting a limit order
+
+> **You:** Buy 0.5 SOL if the price drops to $100
+>
+> **Agent:** Limit order configured:
+>
+> - **Trigger:** SOL price ≤ $100.00
+> - **Action:** Buy 0.5 SOL (≈$50 at target price)
+> - **Expiry:** 30 days from now
+>
+> Current SOL price is $120.19 — your target is 17% below current price. I'll monitor continuously and execute when the condition is met. Activating now.
+
+---
+
+## Sending to main wallet
+
+> **You:** Send all my USDC back to my main wallet
+>
+> **Agent:** Transfer summary:
+>
+> - **Amount:** 50 USDC
+> - **Destination:** Your main wallet (whitelisted)
+>
+> Confirming transfer.
+>
+> **Agent:** Done. 50 USDC transferred to your main wallet. Transaction confirmed.
+
+---
+
+## Pausing strategies
+
+> **You:** The market looks crazy right now. Pause everything.
+>
+> **Agent:** Understood. I've paused all active strategies:
+>
+> - Weekly SOL DCA — paused
+> - ETH limit order — paused (monitoring suspended)
+>
+> I won't execute anything until you ask me to resume. Your sub-wallet balance is untouched. Just say "resume" when you're ready.
+
+---
+
+## Market question (no action)
+
+> **You:** Should I be buying more SOL right now?
+>
+> **Agent:** SOL has pulled back about 12% over the past week, which historically has been a reasonable accumulation zone based on its prior range. Your current portfolio is already 58% SOL, which is a concentrated position.
+>
+> If you want exposure without adding more single-asset risk, a smaller DCA over the next few weeks rather than a lump-sum purchase would reduce your average-price risk. Want me to set one up?
+
+---
+
+## Handling a policy block
+
+> **You:** Swap $500 USDC to ETH
+>
+> **Agent:** I can't process this swap. Your per-transaction limit is $200, and this swap ($500) exceeds it.
+>
+> Options:
+> - I can split this into 3 smaller swaps of $167 each (requires your approval for each in Tier 2, or will execute as a batch in Tier 3)
+> - You can raise your per-transaction limit in Settings if this is a recurring need
+>
+> How would you like to proceed?
+
+---
+
+<Callout type="info">
+The AI adapts to your tier. In Tier 1, every example above would end with a summary and a "here's what you'd need to do manually" note. In Tier 3, confirmations are replaced with post-execution notifications.
+</Callout>
+
+<Cards>
+  <Card title="Capabilities" href="/docs/ai-agent/capabilities">
+    Full list of what the agent can do
+  </Card>
+  <Card title="Setup Wizard" href="/docs/ai-agent/setup-wizard">
+    Activate your agent if you haven't yet
+  </Card>
+  <Card title="3-Tier System" href="/docs/ai-agent/3-tier-system">
+    Choose the right autonomy level for you
+  </Card>
+</Cards>

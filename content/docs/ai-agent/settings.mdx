@@ -1,0 +1,105 @@
+---
+title: AI Agent Settings
+description: Manage your AI Agent configuration — tier, spending caps, allowlists, and status controls.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# AI Agent Settings
+
+All AI Agent configuration is available from **AI Agent → Settings**. Changes take effect immediately unless noted otherwise.
+
+## Status controls
+
+At the top of the Settings page, you can control the agent's operational state:
+
+| Action | Effect |
+|--------|--------|
+| **Pause** | Agent stops executing actions; chat interface stays active |
+| **Resume** | Restores full agent operation |
+| **Revoke** | Permanently removes agent signing access; must re-activate via wizard |
+
+Pause is useful when you want to temporarily halt activity — for example, during a highly volatile market period — without losing your configuration. Revoke is a hard stop; your sub-wallet balance is preserved but the agent cannot act until you re-activate.
+
+<Callout type="info">
+The pause/resume control is also accessible from the **status pill** in the AI Agent chat header. You do not need to navigate to Settings for a quick pause.
+</Callout>
+
+## Autonomy tier
+
+Change your current tier at any time. See [3-Tier System](/docs/ai-agent/3-tier-system) for a full description of each tier's capabilities.
+
+- **Downgrading:** Immediate effect. Pending autonomous actions are cancelled.
+- **Upgrading:** Requires re-confirming your spending policy. Existing tasks are preserved.
+
+## Spending limits
+
+Adjust the caps that bound all AI Agent activity:
+
+| Setting | Description |
+|---------|-------------|
+| Per-transaction limit | Maximum value of a single action |
+| Daily limit | Maximum total value in any rolling 24-hour window |
+
+**Lowering limits** takes effect immediately — the AI will apply the new cap to all subsequent actions.
+
+**Raising limits** requires a confirmation step. A secondary authentication prompt appears to verify that you intend to expand the AI's operating budget.
+
+<Callout type="warning">
+Daily limits reset on a rolling 24-hour basis, not at midnight. If the AI has spent $800 of a $1,000 daily cap, the remaining $200 becomes available again as each hour of the original spend rolls off.
+</Callout>
+
+## Allowed tokens
+
+Manage which tokens the AI can trade, hold, or transfer.
+
+- **Add a token:** Search by name or symbol and toggle on
+- **Remove a token:** Toggle off. The AI will not initiate new positions in removed tokens. Existing positions are not automatically liquidated.
+
+<Callout type="info">
+If the AI is running a strategy that involves a token you subsequently remove from the allowlist, the strategy will be suspended for that token and you will receive a notification. You can resume it by re-adding the token.
+</Callout>
+
+## Address whitelist
+
+Manage the addresses the AI can send funds to in Tier 3.
+
+| Action | Notes |
+|--------|-------|
+| Add address | Enter wallet address; label it for easy identification |
+| Remove address | Immediate effect; AI cannot send to this address going forward |
+| View transaction history | Shows all sends to each whitelisted address |
+
+Your main wallet address appears here by default. It can be removed if you want to prevent even that transfer — though this means the AI cannot return funds to your main wallet autonomously.
+
+## Notification preferences
+
+Configure how you receive updates from your AI Agent:
+
+- **Trade executions** — notify on every completed trade
+- **Strategy updates** — notify when a recurring strategy runs
+- **Spending alerts** — notify when daily cap usage crosses a threshold (e.g., 50%, 80%)
+- **Agent errors** — notify when an action fails validation or encounters an error
+- **Approval requests** — for Tier 2: notify when the AI has queued an action awaiting your approval
+
+## Sub-wallet management
+
+From Settings, you can:
+
+- **View sub-wallet address** — copy your sub-wallet address for direct transfers
+- **Fund sub-wallet** — transfer from your main wallet
+- **Withdraw from sub-wallet** — return funds to your main wallet
+- **View sub-wallet transaction history** — full audit trail of AI actions
+
+<Cards>
+  <Card title="3-Tier System" href="/docs/ai-agent/3-tier-system">
+    Understand tier differences before changing
+  </Card>
+  <Card title="Sub-Wallet Architecture" href="/docs/ai-agent/sub-wallet-architecture">
+    How fund isolation works
+  </Card>
+  <Card title="Safety features" href="/docs/ai-agent/safety">
+    Policy enforcement and validation layers
+  </Card>
+</Cards>

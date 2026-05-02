@@ -1,0 +1,69 @@
+---
+title: What is AI Agent?
+description: A deeper look at VaultNex's autonomous AI assistant and how it works.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Card, Cards } from 'fumadocs-ui/components/card';
+
+# What is AI Agent?
+
+VaultNex AI Agent is a financial AI integrated directly into your VaultNex account. Think of it as a private banker who works 24/7 — but instead of phone calls, you interact through the app's chat interface.
+
+## How it works
+
+When you activate AI Agent, three things happen:
+
+1. **A dedicated sub-wallet is created** — isolated from your main wallet for safety
+2. **Your policy is configured** — spending limits, allowed tokens, allowed actions, address whitelist
+3. **The AI is ready** — chat naturally, ask questions, request actions
+
+Your AI Agent uses VaultNex AI Engine to understand your requests, analyze market conditions, and decide what actions to take within your policy boundaries.
+
+## What it can do
+
+**Portfolio analysis**
+Get a clear picture of your holdings, allocation, and performance across all chains — in plain language.
+
+**Balance and price checks**
+Instant access to your token balances and current market prices without manually navigating the app.
+
+**Execute trades**
+Swap tokens at the best rates through leading decentralized exchanges. Set it once, let it execute.
+
+**Recurring strategies**
+Configure DCA (dollar-cost averaging) — buy a fixed dollar amount of a token at regular intervals automatically.
+
+**Conditional orders**
+Set price-triggered limit orders. The AI monitors prices and executes when conditions are met.
+
+**Fund transfers**
+Move funds between your sub-wallet and whitelisted addresses. Your main wallet can be a whitelist target.
+
+**Task management**
+View, modify, or cancel active strategies through a single conversation.
+
+## What it cannot do
+
+- Access your **main wallet** — AI only operates from the sub-wallet
+- Exceed your **spending limits** — hard caps that cannot be bypassed
+- Transact **tokens not in your allowlist**
+- Send to **addresses outside your whitelist** (in strict mode)
+- Execute actions outside your **selected autonomy tier**
+
+<Callout type="info">
+These constraints are enforced at the infrastructure level — not just prompt-level instructions. Your policy is validated by VaultNex's secure backend before any transaction is submitted to the blockchain.
+</Callout>
+
+## Safety first
+
+Every action your AI Agent takes is validated against your policy before execution. You can **pause**, **resume**, or **revoke** agent access at any time from the settings page or the status pill in the chat header.
+
+<Cards>
+  <Card title="Safety features" href="/docs/ai-agent/safety">
+    Full breakdown of all safety layers
+  </Card>
+  <Card title="Sub-wallet architecture" href="/docs/ai-agent/sub-wallet-architecture">
+    How fund isolation works technically
+  </Card>
+</Cards>

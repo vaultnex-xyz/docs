@@ -1,0 +1,77 @@
+---
+title: FAQ
+description: Answers to the most common questions about VaultNex.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+# Frequently Asked Questions
+
+<Accordions>
+
+<Accordion title="What is VaultNex?">
+VaultNex is a multi-chain crypto wallet with a built-in AI Agent. It lets you manage, trade, earn yield, and automate your crypto portfolio from a single app. The AI Agent can execute strategies on your behalf — within rules and spending limits you define.
+</Accordion>
+
+<Accordion title="Which blockchains does VaultNex support?">
+VaultNex currently supports Solana, Ethereum, Base, and Binance Smart Chain (BSC). Additional chains are evaluated regularly based on user demand and ecosystem activity.
+</Accordion>
+
+<Accordion title="Is VaultNex custodial or non-custodial?">
+VaultNex uses multi-party computation (MPC) for key management. Your private keys are never stored in a single location or accessible to VaultNex as a whole key. This means no single party — including VaultNex — can unilaterally move your funds. You retain effective ownership while the platform handles key security.
+</Accordion>
+
+<Accordion title="What is the AI Agent sub-wallet?">
+When you activate AI Agent, VaultNex creates a dedicated sub-wallet — a separate address that the AI operates from. Your main wallet is never accessible to the AI. Only funds you explicitly transfer to the sub-wallet can be used by the AI Agent. See [Sub-Wallet Architecture](/docs/ai-agent/sub-wallet-architecture) for technical details.
+</Accordion>
+
+<Accordion title="Can the AI Agent access my main wallet?">
+No. The AI Agent has signing authority only over your sub-wallet. It can view your main wallet balance for portfolio analysis, but it cannot initiate transfers from your main wallet. Even if you ask it to, the request is blocked at the infrastructure level.
+</Accordion>
+
+<Accordion title="What happens if the AI Agent makes a bad trade?">
+The AI operates within the policy you configure: spending caps, allowed tokens, and whitelisted addresses. Every action passes through 10 validation checks before execution. However, policy compliance does not protect against market risk — a valid trade at a reasonable price can still result in a loss. Only fund the sub-wallet with what you are comfortable putting at risk.
+</Accordion>
+
+<Accordion title="Can I pause or stop the AI Agent?">
+Yes, at any time. A Pause control is accessible directly from the status pill in the AI Agent chat header — no need to navigate through settings. Pausing immediately halts all autonomous actions. Resuming restores operation. Revoking permanently removes agent access until you re-activate.
+</Accordion>
+
+<Accordion title="What are the three autonomy tiers?">
+Tier 1 (Chat Only): AI advises, you execute manually.
+Tier 2 (Confirm Each Action): AI prepares transactions, you approve each one.
+Tier 3 (Fully Autonomous): AI executes within your spending caps without per-action approval.
+
+You can switch tiers at any time from Settings. See [3-Tier System](/docs/ai-agent/3-tier-system) for the full breakdown.
+</Accordion>
+
+<Accordion title="What is VNEX?">
+VNEX is the native utility token of VaultNex. Holding VNEX reduces your trading fees, boosts your reward earnings, and unlocks advanced AI Agent features including Tier 3 autonomy. See [Tokenomics Overview](/docs/tokenomics/overview) for full details.
+</Accordion>
+
+<Accordion title="How do I earn VNEX?">
+You earn VNEX through platform activity: swapping tokens, running AI Agent strategies, referring new users, and holding VNEX itself. Rewards accumulate and are claimable from the Rewards section. See [Earning VNEX](/docs/tokenomics/earning-vnex) for rates and details.
+</Accordion>
+
+<Accordion title="Is VNEX available to buy yet?">
+VNEX has not launched publicly. The token is in pre-launch phase. You can accumulate VNEX through platform activity now, and your balance will be claimable at launch. See [Token Launch](/docs/tokenomics/token-launch) for the planned structure.
+</Accordion>
+
+<Accordion title="When is the VaultNex Card available?">
+The VaultNex Card is in development. A waitlist is open — join from the Cards section of the app. Launch timing will be communicated directly to waitlist members.
+</Accordion>
+
+<Accordion title="What countries does VaultNex support?">
+VaultNex is available in most countries. Certain features — particularly the VaultNex Card — may be subject to regional availability and compliance requirements. Check the app for region-specific availability during signup.
+</Accordion>
+
+<Accordion title="How do I contact support?">
+For account-specific issues, visit the [Support](/docs/resources/support) page. For general questions, the FAQ and documentation are the fastest path to an answer.
+</Accordion>
+
+<Accordion title="Is there a mobile app?">
+Yes. VaultNex is a mobile-first product. Download the app from the iOS App Store or Google Play Store.
+</Accordion>
+
+</Accordions>

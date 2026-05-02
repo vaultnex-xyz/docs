@@ -1,0 +1,19 @@
+{
+  "title": "VaultNex Docs",
+  "pages": [
+    "index",
+    "---Getting Started---",
+    "getting-started",
+    "---Features---",
+    "features",
+    "---AI Agent---",
+    "ai-agent",
+    "---Tokenomics & Roadmap---",
+    "tokenomics",
+    "roadmap",
+    "---Developer---",
+    "developer",
+    "---Resources---",
+    "resources"
+  ]
+}

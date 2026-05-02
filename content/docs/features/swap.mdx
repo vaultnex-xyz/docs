@@ -1,0 +1,94 @@
+---
+title: Swap Tokens
+description: Exchange any supported token at competitive rates through leading decentralized exchanges.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Steps, Step } from 'fumadocs-ui/components/steps';
+
+# Swap Tokens
+
+VaultNex routes your swaps through leading decentralized exchanges to find the best available rate for your trade. The process takes seconds and happens directly from your wallet — no need to move funds to a centralized exchange.
+
+## How to swap
+
+<Steps>
+<Step>
+### Open Swap
+
+From the Home screen, tap **Swap** (or navigate to the Swap tab).
+</Step>
+
+<Step>
+### Select your chain
+
+Choose the blockchain you want to swap on. The swap happens within a single chain — cross-chain swaps are not currently supported.
+</Step>
+
+<Step>
+### Choose tokens
+
+- **You pay** — select the token you're selling and enter the amount
+- **You receive** — select the token you want to buy
+
+VaultNex shows you the estimated output amount and exchange rate before you confirm.
+</Step>
+
+<Step>
+### Review the quote
+
+Before confirming, check:
+
+- The exchange rate (e.g., "1 ETH = 2,854 USDC")
+- The estimated fee
+- Your slippage tolerance
+
+Tap **Confirm Swap** when you're satisfied.
+</Step>
+
+<Step>
+### Transaction confirms
+
+The swap executes on-chain. You'll see the transaction in your activity feed and your new balance updates as soon as it confirms.
+</Step>
+</Steps>
+
+## Slippage tolerance
+
+Slippage is the difference between the expected price and the actual execution price. It occurs because market prices move between the time you request a quote and when the transaction confirms.
+
+VaultNex defaults to **0.5% slippage** — appropriate for most trades. You can adjust this in **Profile → Slippage Settings**:
+
+| Setting | When to use |
+|---------|-------------|
+| 0.1% | Large, liquid token pairs (ETH/USDC) |
+| 0.5% | Default — suitable for most trades |
+| 1–2% | Less liquid tokens or volatile markets |
+| 3%+ | Very low liquidity tokens |
+
+<Callout type="warning">
+Setting slippage too low can cause transactions to fail if the price moves. Setting it too high exposes you to worse execution prices (and potential sandwich attacks on high-value trades). The 0.5% default covers most standard swaps.
+</Callout>
+
+## Fees
+
+Swap fees consist of two components:
+
+1. **Protocol fee** — a small percentage charged by VaultNex for routing the trade
+2. **Gas fee** — the network transaction fee paid to validators/miners
+
+Gas fees vary by chain. Base and BSC have significantly lower gas costs than Ethereum. The Swap screen shows an estimated total cost before you confirm.
+
+## Supported tokens
+
+Any token actively trading on supported decentralized exchanges is available for swapping. This includes native chain tokens (ETH, BNB, SOL), stablecoins (USDC, USDT), and most major DeFi tokens.
+
+If a specific token isn't showing up, verify:
+- It's available on the chain you've selected
+- It has sufficient liquidity for the swap amount you're attempting
+
+## AI Agent swaps
+
+The AI Agent can execute swaps on your behalf, including scheduled DCA (dollar-cost averaging) plans and limit-order-style executions. Swaps done by the AI Agent follow the same routing and fee structure, within the spending limits you define.
+
+[Set up AI Agent swapping →](/docs/ai-agent/capabilities)
